@@ -4,7 +4,7 @@ RestCQL 語法介紹，以下簡稱 CQL。
 
 = 查詢服務可提供的資源
 
-CQL 所定義的服務就是提供 Backend API的 host，在 Spring Cloud微服務架構下就是指跟 Service Register註冊的服務名稱。所謂資源，就是指以 Resource Based的 Restful 風格設計的 API所回傳的 Value Object，以 Java來說，資源名稱就是 class fullName，也可以寫 simpleName代替(沒重複的話)。資源也可能進一步藏在 Value Object裡，例如 ECC會包在 Response VO的 result屬性下，可以事先在 CQL Query的組態中加以定義。注意，如果是 RPC類的 API，CQL用起來可能會綁手綁腳。
+CQL 所定義的服務就是提供 Backend API的 host，在 Spring Cloud微服務架構下就是指跟 Service Register註冊的服務名稱。所謂資源，就是指以 Resource Based的 Restful 風格設計的 API所回傳的 Value Object，以 Java來說，資源名稱就是 class fullName，也可以寫 simpleName代替(沒重複的話)。資源也可能進一步藏在 Value Object裡，例如會包在 Response VO的 result屬性下，可以事先在 CQL Query的組態中加以定義。注意，如果是 RPC類的 API，CQL用起來可能會綁手綁腳。
 
 可以下
 
@@ -343,9 +343,9 @@ Reference 除少數 CQL自行定義外，大都採用 JsonPath語法，當 CQL�
 Array Functions 本身也是 Deferred References後的 Function，會遞延到參考的 Array被解析後才會進行 Function運算
 
 
-= 客製化符合 ECC UI規範的回傳結構
+= 客製化符合特定 UI規範的回傳結構
 
-利用上述介紹的 Reference和 Function語法，我們可以客製化回傳結構，例如符合 ECC規範
+利用上述介紹的 Reference和 Function語法，我們可以客製化回傳結構，例如符合某 UI規範
 
     {
         success: $.._error.empty(),    // success可想成去判斷 API呼叫過程是否有 error，所以就去蒐集 _error這個 directive集合，並判斷集合是否為空
